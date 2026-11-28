@@ -1,653 +1,248 @@
-
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  <meta
-    name="description"
-    content="Wealth With Sarode - Personalised financial guidance for family protection, child future planning, retirement and wealth creation."
-  />
-
-  <meta name="theme-color" content="#082b55" />
-
-  <title>Wealth With Sarode | Financial Guidance</title>
-
-  <link rel="stylesheet" href="style.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wealth With Sarode | Authorized LIC Financial Advisor</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            900: '#06101E',
+                            800: '#0B192C',
+                            700: '#1E2E45',
+                            600: '#2A3F5D'
+                        },
+                        gold: {
+                            400: '#FFC837',
+                            500: '#FFB703',
+                            600: '#E0A000'
+                        },
+                        accent: '#FB8500',
+                        licYellow: '#FFF000',
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .gradient-glow {
+            box-shadow: 0 0 50px -10px rgba(255, 183, 3, 0.25);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #FFC837 0%, #FFB703 50%, #FB8500 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* Continuous Ticker Animation */
+        @keyframes ticker {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-ticker {
+            display: flex;
+            width: 200%;
+            animation: ticker 25s linear infinite;
+        }
+        .animate-ticker:hover {
+            animation-play-state: paused;
+        }
+    </style>
 </head>
+<body class="bg-navy-900 text-slate-100 font-sans antialiased selection:bg-gold-500 selection:text-navy-900">
 
-<body>
-
-  <!-- HEADER -->
-  <header class="site-header">
-    <div class="container nav-wrap">
-
-      <a href="#home" class="brand">
-        <img
-          src="assets/wealth-with-sarode.png"
-          alt="Wealth With Sarode"
-        />
-      </a>
-
-      <div class="header-menu">
-
-        <div class="language-switch">
-          <button type="button" data-lang="mr">मराठी</button>
-          <button type="button" data-lang="hi" class="active">हिन्दी</button>
-          <button type="button" data-lang="en">English</button>
-        </div>
-
-        <nav>
-          <a href="#plans" data-i18n="navPlans">Plans</a>
-          <a href="#about" data-i18n="navAbout">About</a>
-          <a href="#process" data-i18n="navProcess">How It Works</a>
-          <a href="#enquiry" class="nav-cta" data-i18n="consult">
-            Free Consultation
-          </a>
-        </nav>
-
-      </div>
+    <!-- TOP ANNOUNCEMENT BAR -->
+    <div class="bg-gradient-to-r from-amber-600 via-gold-500 to-amber-600 text-navy-900 font-bold text-xs md:text-sm py-2 px-4 text-center flex justify-center items-center gap-2 shadow-md">
+        <span class="bg-navy-900 text-gold-400 text-[10px] uppercase px-2 py-0.5 rounded-full font-black tracking-wider">Tax Saving Season</span>
+        <span>Save up to ₹46,800 Tax under Sec 80C & 10(10D) Tax-Free Returns with Guaranteed LIC Plans!</span>
+        <a href="#lead-form" class="underline hover:text-white transition ml-1 hidden sm:inline">Book Free Slot &rarr;</a>
     </div>
-  </header>
 
+    <!-- MAIN NAVBAR -->
+    <header class="sticky top-0 z-50 backdrop-blur-md bg-navy-900/90 border-b border-navy-700/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
 
-  <main id="home">
+            <!-- Brand Logo -->
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-gold-400 to-accent flex items-center justify-center shadow-lg shadow-gold-500/20 text-navy-900 font-black text-xl">
+                    WS
+                </div>
+                <div>
+                    <span class="text-lg md:text-xl font-extrabold tracking-tight text-white block leading-tight">
+                        WEALTH WITH SARODE
+                    </span>
+                    <span class="text-[11px] text-gold-400 font-semibold tracking-wider uppercase flex items-center gap-1">
+                        <i class="fa-solid fa-shield-halved text-[9px]"></i> Authorized LIC Financial Advisor
+                    </span>
+                </div>
+            </div>
+
+            <!-- Desktop Navigation Links -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+                <a href="#plans" class="hover:text-gold-400 transition">Popular Plans</a>
+                <a href="#why-us" class="hover:text-gold-400 transition">Why LIC</a>
+                <a href="#about" class="hover:text-gold-400 transition">About Advisor</a>
+                <a href="#calculator" class="hover:text-gold-400 transition">Plan Calculator</a>
+                <a href="#testimonials" class="hover:text-gold-400 transition">Reviews</a>
+            </nav>
+
+            <!-- Language & Action CTA -->
+            <div class="flex items-center gap-3">
+                <!-- Language Selector Pill -->
+                <div class="bg-navy-800 border border-navy-700 rounded-lg p-1 flex text-xs font-semibold">
+                    <button class="px-2 py-1 rounded bg-navy-700 text-gold-400 shadow">Eng</button>
+                    <button class="px-2 py-1 rounded text-slate-400 hover:text-white transition">मराठी</button>
+                    <button class="px-2 py-1 rounded text-slate-400 hover:text-white transition">हिंदी</button>
+                </div>
+
+                <!-- Call Button (Desktop) -->
+                <a href="tel:+918080185241" class="hidden lg:flex items-center gap-2 bg-navy-800 hover:bg-navy-700 border border-gold-500/30 text-gold-400 px-4 py-2.5 rounded-xl font-bold text-sm transition">
+                    <i class="fa-solid fa-phone"></i>
+                    <span>Call Now</span>
+                </a>
+
+                <!-- CTA Button -->
+                <a href="#lead-form" class="bg-gradient-to-r from-gold-400 to-accent text-navy-900 font-bold px-4 md:px-5 py-2.5 rounded-xl shadow-lg shadow-gold-500/20 hover:opacity-95 transition transform hover:-translate-y-0.5 text-sm flex items-center gap-2">
+                    <i class="fa-solid fa-calendar-check"></i>
+                    <span class="hidden sm:inline">Free Consultation</span>
+                    <span class="sm:hidden">Book</span>
+                </a>
+            </div>
+        </div>
+    </header>
 
     <!-- HERO SECTION -->
-    <section class="hero">
-      <div class="hero-glow"></div>
-
-      <div class="container hero-grid">
-
-        <div class="hero-copy">
-
-          <span class="eyebrow" data-i18n="eyebrow">
-            <span class="dot"></span>
-            Your Family. Your Future. Our Guidance.
-          </span>
-
-          <h1 data-i18n="heroTitle">
-            आपके परिवार के भविष्य की
-            <span>सही Financial Planning</span>
-          </h1>
-
-          <p class="hero-text" data-i18n="heroText">
-            परिवार की सुरक्षा, बच्चों का भविष्य, रिटायरमेंट और
-            संपत्ति निर्माण के लिए व्यक्तिगत वित्तीय मार्गदर्शन।
-          </p>
-
-          <div class="hero-actions">
-            <a href="#enquiry" class="btn btn-gold" data-i18n="consult">
-              Free Consultation
-            </a>
-
-            <a
-              href="https://wa.me/918080185241"
-              class="btn btn-outline"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              WhatsApp Us
-            </a>
-          </div>
-
-          <div class="trust-row">
-
-            <div class="trust-item">
-              <strong>480+</strong>
-              <span>Families Guided</span>
-            </div>
-
-            <span class="divider"></span>
-
-            <div class="trust-item">
-              <strong>100%</strong>
-              <span>Claim Record</span>
-            </div>
-
-            <span class="divider"></span>
-
-            <div class="trust-item">
-              <strong>6 Years</strong>
-              <span>Experience</span>
-            </div>
-
-          </div>
-
-        </div>
-
-
-        <!-- ADVISOR IMAGE CARD -->
-        <div class="advisor-stage">
-
-          <div class="stage-card">
-
-            <div class="stage-top">
-              <div class="lic-badge">
-                <span class="lic-mark">W</span>
-                <span class="lic-caption">WEALTH WITH SARODE</span>
-              </div>
-
-              <div class="verified">
-                ✓ Personal Guidance
-              </div>
-            </div>
-
-            <div class="advisor-photo-wrap">
-              <div class="gold-ring"></div>
-
-              <img
-                src="lic.png"
-                alt="Wealth With Sarode Advisor"
-                class="advisor-photo"
-              />
-            </div>
-
-            <div class="advisor-label">
-              <strong>Wealth With Sarode</strong>
-              <span>Personalised Financial Guidance</span>
-            </div>
-
-            <div class="floating-card fc-one">
-              <strong>480+</strong>
-              <span>Families Guided</span>
-            </div>
-
-            <div class="floating-card fc-two">
-              <strong>6 Years</strong>
-              <span>Experience</span>
-            </div>
-
-          </div>
-
-        </div>
-
-      </div>
-    </section>
-
-
-    <!-- TICKER -->
-    <section class="ticker">
-      <div class="ticker-track">
-        <i>Family Protection</i>
-        <i>Child Future Planning</i>
-        <i>Retirement Planning</i>
-        <i>Wealth Creation</i>
-        <i>Financial Guidance</i>
-        <i>Family Protection</i>
-        <i>Child Future Planning</i>
-        <i>Retirement Planning</i>
-      </div>
-    </section>
-
-
-    <!-- PLANS SECTION -->
-    <section class="section plans-section" id="plans">
-      <div class="container">
-
-        <div class="section-heading center">
-          <span class="section-tag" data-i18n="ourFocus">
-            OUR FOCUS
-          </span>
-
-          <h2 data-i18n="plansTitle">
-            Financial Solutions for Every Life Stage
-          </h2>
-
-          <p data-i18n="plansText">
-            आपके जीवन के हर महत्वपूर्ण लक्ष्य के लिए सही योजना
-            चुनने में व्यक्तिगत मार्गदर्शन।
-          </p>
-        </div>
-
-
-        <div class="plan-slider" id="planSlider">
-
-          <button
-            type="button"
-            class="slider-btn prev"
-            aria-label="Previous plans"
-          >
-            &#10094;
-          </button>
-
-          <div class="plan-track">
-
-            <article class="plan-card">
-              <img
-                src="assets/family-protection.png"
-                alt="Family Protection"
-                loading="lazy"
-              />
-
-              <div class="plan-card-content">
-                <h3 data-i18n="familyPlan">Family Protection</h3>
-                <p>
-                  Personal guidance for your family protection
-                  and insurance needs.
-                </p>
-                <a href="#enquiry" data-i18n="discussPlan">
-                  Discuss this plan →
-                </a>
-              </div>
-            </article>
-
-
-            <article class="plan-card">
-              <img
-                src="assets/child-future.png"
-                alt="Child Future Planning"
-                loading="lazy"
-              />
-
-              <div class="plan-card-content">
-                <h3 data-i18n="childPlan">Child Future Planning</h3>
-                <p>
-                  Plan ahead for your child's education and
-                  important future milestones.
-                </p>
-                <a href="#enquiry" data-i18n="discussPlan">
-                  Discuss this plan →
-                </a>
-              </div>
-            </article>
-
-
-            <article class="plan-card">
-              <img
-                src="assets/retirement.png"
-                alt="Retirement Planning"
-                loading="lazy"
-              />
-
-              <div class="plan-card-content">
-                <h3 data-i18n="retirementPlan">Retirement Planning</h3>
-                <p>
-                  Prepare for your retirement with thoughtful
-                  financial planning.
-                </p>
-                <a href="#enquiry" data-i18n="discussPlan">
-                  Discuss this plan →
-                </a>
-              </div>
-            </article>
-
-
-            <article class="plan-card">
-              <img
-                src="assets/wealth-creation.png"
-                alt="Wealth Creation"
-                loading="lazy"
-              />
-
-              <div class="plan-card-content">
-                <h3 data-i18n="wealthPlan">Wealth Creation</h3>
-                <p>
-                  Explore financial planning options for your
-                  long-term goals.
-                </p>
-                <a href="#enquiry" data-i18n="discussPlan">
-                  Discuss this plan →
-                </a>
-              </div>
-            </article>
-
-
-            <article class="plan-card">
-              <img
-                src="assets/special-income.png"
-                alt="Special Income Planning"
-                loading="lazy"
-              />
-
-              <div class="plan-card-content">
-                <h3 data-i18n="incomePlan">Special Income Planning</h3>
-                <p>
-                  Understand income planning options based on
-                  your financial needs.
-                </p>
-                <a href="#enquiry" data-i18n="discussPlan">
-                  Discuss this plan →
-                </a>
-              </div>
-            </article>
-
-          </div>
-
-          <button
-            type="button"
-            class="slider-btn next"
-            aria-label="Next plans"
-          >
-            &#10095;
-          </button>
-
-        </div>
-
-        <div id="sliderDots" class="slider-dots"></div>
-
-      </div>
-    </section>
-
-
-    <!-- ABOUT SECTION -->
-    <section class="section about-section" id="about">
-      <div class="container about-grid">
-
-        <div class="about-photo-card">
-          <img
-            src="assets/advisor.jpg"
-            alt="Wealth With Sarode Advisor"
-            loading="lazy"
-          />
-
-          <div class="about-badge">
-            <strong>6 Years</strong>
-            <span>Experience</span>
-          </div>
-        </div>
-
-
-        <div class="about-copy">
-
-          <span class="section-tag" data-i18n="meetAdvisor">
-            MEET YOUR ADVISOR
-          </span>
-
-          <h2 data-i18n="aboutTitle">
-            Financial Planning with Personal Guidance
-          </h2>
-
-          <p data-i18n="aboutText">
-            Wealth With Sarode का उद्देश्य परिवारों को उनके
-            वित्तीय लक्ष्यों को समझने और उपयुक्त योजनाओं के बारे
-            में जानकारी प्राप्त करने में मदद करना है।
-          </p>
-
-          <div class="feature-list">
-            <div>
-              <strong>480+</strong>
-              <span>Families Guided</span>
-            </div>
-
-            <div>
-              <strong>100%</strong>
-              <span>Claim Record</span>
-            </div>
-
-            <div>
-              <strong>6 Years</strong>
-              <span>Experience</span>
-            </div>
-          </div>
-
-          <a href="#enquiry" class="btn btn-gold">
-            Get Personal Guidance →
-          </a>
-
-        </div>
-
-      </div>
-    </section>
-
-
-    <!-- PROCESS SECTION -->
-    <section class="section process-section" id="process">
-      <div class="container">
-
-        <div class="section-heading center">
-          <span class="section-tag" data-i18n="simpleProcess">
-            SIMPLE PROCESS
-          </span>
-
-          <h2 data-i18n="processTitle">
-            Your Financial Planning Journey
-          </h2>
-
-          <p>
-            सही योजना समझने और चुनने के लिए आसान प्रक्रिया।
-          </p>
-        </div>
-
-
-        <div class="process-grid">
-
-          <div class="process-card">
-            <span class="process-number">01</span>
-            <h3>Share Your Goals</h3>
-            <p>
-              अपनी जरूरतों और भविष्य के वित्तीय लक्ष्यों के बारे
-              में बताएं।
-            </p>
-          </div>
-
-          <div class="process-card">
-            <span class="process-number">02</span>
-            <h3>Understand Your Options</h3>
-            <p>
-              उपलब्ध विकल्पों और उनकी विशेषताओं को समझें।
-            </p>
-          </div>
-
-          <div class="process-card">
-            <span class="process-number">03</span>
-            <h3>Make an Informed Choice</h3>
-            <p>
-              अपनी जरूरतों के अनुसार सोच-समझकर निर्णय लें।
-            </p>
-          </div>
-
-        </div>
-
-      </div>
-    </section>
-
-
-    <!-- ENQUIRY SECTION -->
-    <section class="section enquiry-section" id="enquiry">
-      <div class="container enquiry-grid">
-
-        <div class="enquiry-copy">
-
-          <span class="section-tag" data-i18n="getInTouch">
-            GET IN TOUCH
-          </span>
-
-          <h2 data-i18n="enquiryTitle">
-            Let's Plan Your Financial Future
-          </h2>
-
-          <p data-i18n="enquiryText">
-            अपनी जरूरत बताएं। हम आपसे संपर्क करके आपकी
-            वित्तीय योजना पर चर्चा करेंगे।
-          </p>
-
-          <div class="contact-cards">
-
-            <div class="contact-card">
-              <span>Phone</span>
-              <a href="tel:+918080185241">8080185241</a>
-            </div>
-
-            <div class="contact-card">
-              <span>WhatsApp</span>
-              <a
-                href="https://wa.me/918080185241"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Chat with us
-              </a>
-            </div>
-
-          </div>
-
-        </div>
-
-
-        <form class="lead-form" id="leadForm">
-
-          <div class="form-header">
-            <h3 data-i18n="formTitle">Request a Consultation</h3>
-            <p data-i18n="formText">
-              Fill in your details and we will get in touch.
-            </p>
-          </div>
-
-          <div class="form-grid">
-
-            <div>
-              <label for="name">Full Name</label>
-              <input
-                type="text"
-                id="name"
-                name="name"
-                placeholder="Enter your full name"
-                autocomplete="name"
-                required
-              />
-            </div>
-
-            <div>
-              <label for="phone">Mobile Number</label>
-              <input
-                type="tel"
-                id="phone"
-                name="phone"
-                placeholder="Enter your mobile number"
-                pattern="[0-9]{10}"
-                maxlength="10"
-                inputmode="numeric"
-                autocomplete="tel"
-                required
-              />
-            </div>
-
-            <div>
-              <label for="plan">Interested In</label>
-              <select id="plan" name="plan" required>
-                <option value="">Select a plan</option>
-                <option value="Family Protection">Family Protection</option>
-                <option value="Child Future Planning">Child Future Planning</option>
-                <option value="Retirement Planning">Retirement Planning</option>
-                <option value="Wealth Creation">Wealth Creation</option>
-                <option value="Special Income Planning">Special Income Planning</option>
-                <option value="Other">Other</option>
-              </select>
-            </div>
-
-            <div>
-              <label for="message">Your Message</label>
-              <textarea
-                id="message"
-                name="message"
-                rows="4"
-                placeholder="Tell us about your requirements"
-              ></textarea>
-            </div>
-
-          </div>
-
-          <div class="consent">
-            <p>
-              By submitting this form, you agree to be contacted
-              regarding your enquiry.
-            </p>
-          </div>
-
-          <button
-            type="submit"
-            class="btn btn-gold form-submit"
-            data-i18n="submit"
-          >
-            Submit Enquiry
-          </button>
-
-          <p class="form-note" id="formStatus" role="status" aria-live="polite"></p>
-
-        </form>
-
-      </div>
-    </section>
-
-  </main>
-
-
-  <!-- FOOTER -->
-  <footer>
-    <div class="container footer-grid">
-
-      <div class="footer-logo">
-        <img
-          src="assets/wealth-with-sarode.png"
-          alt="Wealth With Sarode"
-          loading="lazy"
-        />
-
-        <p>
-          Personalised Financial Guidance for Your Family's Future.
-        </p>
-      </div>
-
-
-      <div>
-        <h3>Quick Links</h3>
-        <a href="#home">Home</a>
-        <a href="#plans">Our Plans</a>
-        <a href="#about">About</a>
-        <a href="#process">How It Works</a>
-        <a href="#enquiry">Contact</a>
-      </div>
-
-
-      <div>
-        <h3>Contact Us</h3>
-        <a href="tel:+918080185241">8080185241</a>
-        <a
-          href="https://wa.me/918080185241"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          WhatsApp Us
-        </a>
-      </div>
-
-    </div>
-
-
-    <div class="footer-bottom">
-      <p>
-        © <span id="year"></span> Wealth With Sarode.
-        All Rights Reserved.
-      </p>
-
-      <p class="footer-disclaimer">
-        Wealth With Sarode is an independent financial guidance
-        presence and is not the official website of LIC.
-        Insurance products are subject to applicable policy terms
-        and conditions.
-      </p>
-    </div>
-
-  </footer>
-
-
-  <!-- FLOATING WHATSAPP -->
-  <a
-    href="https://wa.me/918080185241"
-    class="floating-wa"
-    id="floatingWhatsApp"
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="Chat with us on WhatsApp"
-  >
-    WhatsApp
-  </a>
-
-
-  <!-- JAVASCRIPT -->
-  <script src="script.js"></script>
-
-</body>
-</html>
+    <section class="relative overflow-hidden py-10 lg:py-16 bg-gradient-to-b from-navy-900 via-navy-800 to-navy-900">
+
+        <!-- Subtle Glow Background Elements -->
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gold-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-10 right-10 w-96 h-96 bg-accent/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+                <!-- LEFT COLUMN: Headline & Lead Form -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+
+                    <!-- Trust Badge Pill -->
+                    <div class="inline-flex items-center gap-2 bg-navy-800/90 border border-gold-500/40 text-gold-400 px-3.5 py-1.5 rounded-full text-xs font-semibold shadow-inner">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        100% Tax-Free Returns • Sovereign Guarantee by Govt. of India
+                    </div>
+
+                    <!-- Main Catchy Title -->
+                    <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.15]">
+                        Secure Your Family's Future & <span class="text-gradient">Maximize Tax Savings</span> With Guaranteed LIC Plans
+                    </h1>
+
+                    <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Don't let financial uncertainty affect your child's education or your retirement dreams. Get personalized financial advice backed by 10+ years of expertise.
+                    </p>
+
+                    <!-- Key Value Bullet Points -->
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2 text-left max-w-xl mx-auto lg:mx-0">
+                        <div class="flex items-center gap-2 bg-navy-800/50 border border-navy-700/80 p-2.5 rounded-xl">
+                            <i class="fa-solid fa-circle-check text-emerald-400 text-lg"></i>
+                            <span class="text-xs sm:text-sm font-semibold text-slate-200">Zero Cost Advisory</span>
+                        </div>
+                        <div class="flex items-center gap-2 bg-navy-800/50 border border-navy-700/80 p-2.5 rounded-xl">
+                            <i class="fa-solid fa-percent text-gold-400 text-lg"></i>
+                            <span class="text-xs sm:text-sm font-semibold text-slate-200">Save Tax u/s 80C</span>
+                        </div>
+                        <div class="flex items-center gap-2 bg-navy-800/50 border border-navy-700/80 p-2.5 rounded-xl col-span-2 sm:col-span-1">
+                            <i class="fa-solid fa-hands-holding-child text-accent text-lg"></i>
+                            <span class="text-xs sm:text-sm font-semibold text-slate-200">100% Claim Support</span>
+                        </div>
+                    </div>
+
+                    <!-- LEAD CAPTURE FORM BOX -->
+                    <div id="lead-form" class="mt-8 bg-navy-800 border-2 border-gold-500/40 p-6 rounded-2xl shadow-2xl gradient-glow relative text-left">
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                                    <i class="fa-solid fa-bolt text-gold-400"></i> Get Free Customized Financial Plan
+                                </h3>
+                                <p class="text-xs text-slate-400">Takes only 30 seconds • No obligation consultation</p>
+                            </div>
+                            <span class="hidden sm:inline-block bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 text-[11px] px-2.5 py-1 rounded-md font-bold">
+                                Free Report Included
+                            </span>
+                        </div>
+
+                        <!-- Interactive Form -->
+                        <form onsubmit="handleFormSubmit(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-300 mb-1">Your Full Name</label>
+                                <div class="relative">
+                                    <i class="fa-solid fa-user absolute left-3 top-3 text-slate-400 text-sm"></i>
+                                    <input type="text" required placeholder="e.g. Rahul Sharma" class="w-full bg-navy-900 border border-navy-700 rounded-xl pl-9 pr-3 py-2.5 text-sm text-white focus:outline-none focus:border-gold-500 transition">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-300 mb-1">Phone / WhatsApp Number</label>
+                                <div class="relative">
+                                    <i class="fa-solid fa-phone absolute left-3 top-3 text-slate-400 text-sm"></i>
+                                    <input type="tel" required pattern="[0-9]{10}" placeholder="10 Digit Mobile No." class="w-full bg-navy-900 border border-navy-700 rounded-xl pl-9 pr-3 py-2.5 text-sm text-white focus:outline-none focus:border-gold-500 transition">
+                                </div>
+                            </div>
+
+                            <div class="sm:col-span-2">
+                                <label class="block text-xs font-semibold text-slate-300 mb-1">Select Primary Financial Goal</label>
+                                <div class="relative">
+                                    <i class="fa-solid fa-bullseye absolute left-3 top-3 text-slate-400 text-sm"></i>
+                                    <select class="w-full bg-navy-900 border border-navy-700 rounded-xl pl-9 pr-8 py-2.5 text-sm text-white focus:outline-none focus:border-gold-500 transition appearance-none cursor-pointer">
+                                        <option value="children">Child's Future / Education Plan (e.g. Amritbaal)</option>
+                                        <option value="retirement">Lifetime Tax-Free Pension / Retirement (e.g. Jeevan Umang)</option>
+                                        <option value="tax_saving">Tax Savings + High Returns (Sec 80C & 10(10D))</option>
+                                        <option value="wealth">Guaranteed Savings & Wealth Creation (e.g. SIIP / Endowment)</option>
+                                    </select>
+                                    <i class="fa-solid fa-chevron-down absolute right-3 top-3 text-slate-400 text-xs pointer-events-none"></i>
+                                </div>
+                            </div>
+
+                            <div class="sm:col-span-2">
+                                <button type="submit" class="w-full bg-gradient-to-r from-gold-400 via-gold-500 to-accent text-navy-900 font-extrabold py-3 px-6 rounded-xl shadow-lg shadow-gold-500/25 hover:brightness-110 active:scale-[0.99] transition flex items-center justify-center gap-2 text-base">
+                                    <span>GET FREE LIC PLAN ADVICE</span>
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </form>
+
+                        <div id="form-success" class="hidden mt-4 p-3 bg-emerald-900/60 border border-emerald-500 text-emerald-200 text-xs rounded-xl text-center font-medium">
+                            <i class="fa-solid fa-circle-check mr-1 text-emerald-400 text-sm"></i> Thank you! Advisor Sarode (8080185241) will contact you shortly on WhatsApp/Call.
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- RIGHT COLUMN: Advisor Profile Card & Proof -->
+                <div class="lg:col-span-5 flex flex-col items-center">
+
+                    <div class="relative w-full max-w-md bg-gradient-to-b from-navy-800 to-navy-900 border border-navy-700/80 rounded-3xl p-6 shadow-2xl">
+
+                        <!-- Top Official LIC Badge -->
+                        <div class="flex justify-between items-center mb-6 border-b border-navy-700/60 pb-4">
+                            <!-- LIC Logo Image (lic.png) -->
+                            <div class="flex items-center gap-2.5">
+                                <img src="lic.png"
+                                     alt="LIC Logo"
+                                     class="h-8 w-auto rounded bg-licYellow p-0.5 object-contain border border-navy-900"
+                                     onerror="this.style.display='none'; document.getElementById('lic-fallback').classList.remove('hidden');">
+                                <div id="lic-fallback" class="hidden bg-licYellow text-navy-900 font-black px-2 py-1 rounded text-xs tracking-tighter flex items-center gap-1 border border-navy-900">
+                                    <i class="fa-solid fa-hands-holding text-xs"></i> LIC
+                                </div>
+                                <span class="text-xs font-bold text-slate-300">LIFE INSURANCE CORP. OF INDIA</span>
+                            </div>
+                            <span class="bg-
