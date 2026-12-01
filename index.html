@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071d3b">
+<meta name="description" content="Personalised LIC guidance from Wealth With Sarode. Plan for family protection, children, retirement and income goals.">
+<title>Wealth With Sarode | Personalised LIC Guidance</title>
+<style>
+:root{--navy:#071d3b;--navy2:#103967;--gold:#f5c542;--gold2:#ffe28a;--ink:#10233d;--muted:#63738a;--paper:#f7f9fc;--white:#fff;--line:#e5eaf1;--green:#168a52}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:105px}
+body{font-family:Inter,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.65}
+a{text-decoration:none;color:inherit}
+button,input,select{font:inherit}
+.container{width:min(1180px,92%);margin:auto}
+.topbar{background:#04152d;color:#e8eef7;font-size:13px;padding:9px 0}
+.topbar-inner{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.social-line,.contact-line{display:flex;align-items:center;gap:13px;flex-wrap:wrap}
+.social-line a{display:inline-flex;align-items:center;gap:6px;color:#fff}
+.social-line a:hover,.contact-line a:hover{color:var(--gold)}
+.social-icon{width:17px;height:17px;display:inline-block;fill:currentColor}
+.contact-line a{color:var(--gold2);font-weight:700}
+.main-header{position:sticky;top:0;z-index:50;background:#fff;box-shadow:0 5px 24px #061b3610}
+.header-inner{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand img{width:218px;height:66px;object-fit:contain;object-position:left center;display:block}
+.nav-area{display:flex;align-items:center;gap:18px}
+nav{display:flex;align-items:center;gap:19px}
+nav a{font-size:14px;font-weight:750;color:#203650;white-space:nowrap}
+nav a:hover{color:#a87800}
+.language{border:1px solid #d6deea;border-radius:9px;padding:9px 10px;background:#fff;color:var(--navy);font-weight:700;cursor:pointer}
+.menu-toggle{display:none;border:0;background:var(--navy);color:white;border-radius:8px;padding:9px 12px}
+.hero{position:relative;overflow:hidden;background:radial-gradient(circle at 80% 20%,#1e5489 0,transparent 34%),linear-gradient(120deg,#061a35,#103967);color:white;padding:76px 0 70px}
+.hero:after{content:"";position:absolute;width:430px;height:430px;border:1px solid #ffffff20;border-radius:50%;right:-120px;bottom:-250px;box-shadow:0 0 0 45px #ffffff08,0 0 0 90px #ffffff05}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:55px;align-items:center;position:relative;z-index:1}
+.kicker{display:inline-flex;align-items:center;gap:8px;color:var(--gold2);font-size:13px;letter-spacing:1.5px;font-weight:800;text-transform:uppercase}
+.kicker:before{content:"";width:27px;height:2px;background:var(--gold)}
+h1{font-size:clamp(36px,5vw,60px);line-height:1.09;letter-spacing:-1.6px;margin:19px 0 20px}
+h1 em{font-style:normal;color:var(--gold)}
+.hero-copy>p{max-width:650px;color:#dce7f5;font-size:18px}
+.hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin:29px 0 25px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 20px;border-radius:9px;font-weight:800;border:1px solid transparent;transition:.2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-gold{background:var(--gold);color:#10233d}
+.btn-light{border-color:#ffffff80;color:white;background:#ffffff0d}
+.btn-dark{background:var(--navy);color:white}
+.metrics{display:flex;gap:28px;flex-wrap:wrap;margin-top:30px}
+.metric strong{display:block;color:var(--gold);font-size:27px;line-height:1.15}
+.metric span{font-size:12px;color:#dce7f5}
+.metric-note{font-size:11px;color:#c6d4e5;margin-top:9px;max-width:610px}
+.photo-shell{max-width:405px;margin:auto;padding:11px;border-radius:25px;background:linear-gradient(145deg,#fff,#e9edf5);box-shadow:0 24px 65px #0005;position:relative}
+.photo-shell:after{content:"";position:absolute;inset:22px -13px -13px 22px;border:2px solid #f5c542;border-radius:24px;z-index:-1}
+.advisor-photo{width:100%;height:470px;object-fit:cover;object-position:center 15%;display:block;border-radius:17px;background:#e8edf4}
+.photo-caption{position:absolute;bottom:23px;left:23px;right:23px;padding:13px 16px;border-radius:12px;background:#071d3be8;color:#fff}
+.photo-caption strong{display:block;color:var(--gold);font-size:16px}
+.photo-caption span{font-size:12px;color:#dce7f5}
+.trust-strip{background:var(--gold);color:#10233d;padding:13px 0;text-align:center;font-weight:850;letter-spacing:.3px}
+.section{padding:78px 0}
+.section.soft{background:var(--paper)}
+.section.navy{background:var(--navy);color:#fff}
+.section-head{text-align:center;max-width:760px;margin:0 auto 38px}
+.eyebrow{color:#9b7200;font-size:12px;letter-spacing:1.5px;font-weight:900;text-transform:uppercase}
+.section.navy .eyebrow{color:var(--gold)}
+h2{font-size:clamp(29px,4vw,43px);line-height:1.16;letter-spacing:-.7px;margin:10px 0 13px;color:var(--navy)}
+.section.navy h2{color:white}
+.section-head p{color:var(--muted)}
+.section.navy .section-head p{color:#d0dceb}
+.plan-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.plan-card{background:white;border:1px solid var(--line);border-radius:16px;padding:23px;box-shadow:0 8px 28px #071d3b0a;display:flex;flex-direction:column;min-height:250px;transition:.2s}
+.plan-card:hover{transform:translateY(-5px);box-shadow:0 16px 35px #071d3b17;border-color:#edcf73}
+.plan-icon{width:52px;height:52px;border-radius:15px;background:#fff5d2;color:#755300;display:grid;place-items:center;font-size:25px;margin-bottom:16px}
+.plan-card h3{font-size:18px;color:var(--navy);margin-bottom:8px}
+.plan-card p{font-size:13px;color:var(--muted);flex:1}
+.plan-card a{font-size:13px;font-weight:850;color:#926900;margin-top:16px}
+.plan-card small{display:block;color:#8a96a6;font-size:11px;margin-top:8px}
+.disclaimer-mini{font-size:12px;color:#6c7a8d;margin-top:22px;text-align:center}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.why-panel{background:#102f56;border:1px solid #ffffff20;border-radius:20px;padding:30px}
+.why-panel h3{font-size:23px;margin-bottom:12px}
+.why-panel p{color:#d5e1ef}
+.why-list{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:23px}
+.why-item{background:#ffffff0c;border:1px solid #ffffff17;border-radius:12px;padding:15px}
+.why-item b{display:block;color:var(--gold);font-size:19px}
+.why-item span{font-size:12px;color:#d4deea}
+.feature-stack{display:grid;gap:15px}
+.feature{display:flex;gap:14px;align-items:flex-start;background:white;border:1px solid var(--line);padding:17px;border-radius:13px}
+.feature-icon{width:39px;height:39px;flex:0 0 39px;border-radius:12px;background:#fff4ca;display:grid;place-items:center}
+.feature h3{font-size:16px;color:var(--navy);margin-bottom:3px}
+.feature p{font-size:13px;color:var(--muted)}
+.about-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:45px;align-items:center}
+.about-photo{width:100%;max-height:450px;object-fit:cover;object-position:center 15%;border-radius:20px;box-shadow:0 16px 40px #071d3b20;background:#e8edf4}
+.about-copy p{color:var(--muted);margin:13px 0}
+.about-highlights{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}
+.highlight-pill{background:#fff5d2;border:1px solid #f0dda0;color:#614900;border-radius:30px;padding:8px 13px;font-size:12px;font-weight:800}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.step{background:#fff;border:1px solid var(--line);padding:24px;border-radius:15px}
+.step-no{font-size:29px;font-weight:900;color:#c39412}
+.step h3{font-size:17px;color:var(--navy);margin:8px 0}
+.step p{font-size:13px;color:var(--muted)}
+.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:38px;align-items:start}
+.contact-copy h2{color:#fff}
+.contact-copy>p{color:#d1deed;margin:14px 0 22px}
+.contact-card{border:1px solid #ffffff25;background:#ffffff0b;border-radius:14px;padding:17px;margin:12px 0}
+.contact-card b{display:block;color:var(--gold);font-size:12px;letter-spacing:.5px;text-transform:uppercase}
+.contact-card a,.contact-card span{color:#fff;overflow-wrap:anywhere}
+.lead-form{background:#fff;color:var(--ink);padding:27px;border-radius:18px;box-shadow:0 18px 50px #0002}
+.lead-form h3{font-size:23px;color:var(--navy);margin-bottom:5px}
+.form-intro{font-size:13px;color:var(--muted);margin-bottom:17px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.field.full{grid-column:1/-1}
+.field label{display:block;font-size:12px;font-weight:850;color:#263c58;margin-bottom:6px}
+.field input,.field select{width:100%;border:1px solid #d7dfeb;border-radius:8px;padding:12px 11px;background:#fff;color:#172b45;outline:none}
+.field input:focus,.field select:focus{border-color:#c39412;box-shadow:0 0 0 3px #f5c54230}
+.required{color:#c43b3b}
+.form-submit{width:100%;border:0;margin-top:17px;cursor:pointer}
+.form-status{font-size:13px;margin-top:12px;min-height:20px}
+.privacy-note{font-size:11px;color:#758398;margin-top:10px}
+footer{background:#04152d;color:#d9e2ed;padding:35px 0 25px}
+.footer-inner{display:flex;justify-content:space-between;gap:25px;align-items:center;flex-wrap:wrap}
+.footer-brand{color:var(--gold);font-size:19px;font-weight:900}
+.footer-disclaimer{font-size:11px;color:#aebdd0;max-width:800px;margin-top:17px}
+.footer-bottom{border-top:1px solid #ffffff1a;margin-top:22px;padding-top:16px;font-size:11px;color:#aebdd0}
+.float-actions{position:fixed;right:18px;bottom:18px;z-index:40;display:grid;gap:9px}
+.float-actions a{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;color:white;font-weight:900;box-shadow:0 5px 18px #0003}
+.float-call{background:#174b80}.float-wa{background:#159c58}
+@media(max-width:1020px){nav{gap:11px}nav a{font-size:12px}.plan-grid{grid-template-columns:repeat(2,1fr)}.brand img{width:185px}}
+@media(max-width:780px){
+ .topbar-inner{justify-content:center;text-align:center}.header-inner{min-height:70px;flex-wrap:wrap;padding:8px 0}.brand img{width:180px;height:54px}
+ .menu-toggle{display:block}.nav-area{display:none;width:100%;flex-direction:column;align-items:stretch;padding:8px 0 13px}.nav-area.open{display:flex}
+ nav{display:grid;grid-template-columns:1fr 1fr;gap:0}.nav-area nav a{padding:10px;border-top:1px solid var(--line);font-size:14px}
+ .language{width:100%}.hero{padding:55px 0}.hero-grid,.why-grid,.about-grid,.contact-grid{grid-template-columns:1fr;gap:32px}.hero-copy{text-align:center}.hero-copy>p{margin:auto}.hero-actions,.metrics{justify-content:center}.photo-shell{max-width:340px}.advisor-photo{height:390px}
+ .section{padding:58px 0}.steps{grid-template-columns:1fr}.why-list{grid-template-columns:1fr 1fr}
+}
+@media(max-width:520px){.plan-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.lead-form{padding:20px}.social-line,.contact-line{justify-content:center}.metrics{gap:17px}.metric strong{font-size:23px}.hero-copy>p{font-size:16px}}
+</style>
+</head>
+<body>
+<div class="topbar">
+ <div class="container topbar-inner">
+  <div class="social-line">
+   <span data-i18n="follow">Follow us</span>
+   <a href="https://www.youtube.com/@wealthwithsarode" target="_blank" rel="noopener" aria-label="YouTube"><svg class="social-icon" viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg></a>
+   <a href="https://www.instagram.com/wealthwithsarode/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="social-icon" viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2.2A2.8 2.8 0 0 0 4.2 7v10A2.8 2.8 0 0 0 7 19.8h10a2.8 2.8 0 0 0 2.8-2.8V7A2.8 2.8 0 0 0 17 4.2H7Zm5 2.3a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Zm0 2.2a3.3 3.3 0 1 0 0 6.6 3.3 3.3 0 0 0 0-6.6Zm5.8-3.1a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6Z"/></svg></a>
+   <a href="https://www.facebook.com/wealthwithsarode" target="_blank" rel="noopener" aria-label="Facebook"><svg class="social-icon" viewBox="0 0 24 24"><path d="M13.5 22v-8.7h2.9l.4-3.4h-3.3V7.7c0-1 .3-1.7 1.7-1.7H17V3a21 21 0 0 0-2.6-.1c-2.6 0-4.4 1.6-4.4 4.6v2.4H7v3.4h3V22h3.5Z"/></svg></a>
+   <strong>@wealthwithsarode</strong>
+  </div>
+  <div class="contact-line"><a href="tel:+918080185241">☎ 8080185241</a><a href="https://wa.me/918080185241" target="_blank" rel="noopener">WhatsApp: 8080185241</a></div>
+ </div>
+</div>
+
+<header class="main-header">
+ <div class="container header-inner">
+  <a class="brand" href="#home" aria-label="Wealth With Sarode Home"><img src="asset/Logo.png" alt="Wealth With Sarode Logo" onerror="this.onerror=null;this.src='assets/Logo.png'"></a>
+  <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navArea" data-i18n="menu">Menu</button>
+  <div class="nav-area" id="navArea">
+   <nav>
+    <a href="#home" data-i18n="home">Home</a><a href="#plans" data-i18n="popularPlans">Popular Plans</a><a href="#why" data-i18n="why">Why LIC with Sarode</a><a href="#about" data-i18n="about">About Us</a><a href="#contact" data-i18n="contact">Contact</a>
+   </nav>
+   <select id="languageSelect" class="language" aria-label="Select language">
+    <option value="en">English</option><option value="mr">मराठी</option><option value="hi">हिंदी</option>
+   </select>
+  </div>
+ </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+ <div class="container hero-grid">
+  <div class="hero-copy">
+   <span class="kicker" data-i18n="heroKicker">Your trusted LIC guidance partner</span>
+   <h1 data-i18n="heroTitle">Protect today.<br><em>Plan for tomorrow.</em></h1>
+   <p data-i18n="heroText">Personalised guidance to help you explore life insurance, child education, retirement, regular income and long-term financial goals.</p>
+   <div class="hero-actions"><a class="btn btn-gold" href="#contact" data-i18n="bookConsult">Book a Consultation →</a><a class="btn btn-light" href="https://wa.me/918080185241" target="_blank" rel="noopener" data-i18n="chatWhatsApp">Chat on WhatsApp</a></div>
+   <div class="metrics">
+    <div class="metric"><strong>486+</strong><span data-i18n="families">LIC families guided</span></div>
+    <div class="metric"><strong>6+ Years</strong><span data-i18n="experience">Client service experience</span></div>
+    <div class="metric"><strong>100%*</strong><span data-i18n="claimRatio">Claim settlement record</span></div>
+   </div>
+   <p class="metric-note" data-i18n="claimNote">*Historical record stated by the advisor to date; it is not a promise or guarantee of future claim settlement. Claims are subject to insurer assessment and policy terms.</p>
+  </div>
+  <div class="photo-shell">
+   <img class="advisor-photo" src="asset/advisor.jpg" alt="Mr. Sarode, Wealth With Sarode financial consultant" onerror="this.onerror=null;this.src='assets/advisor.jpg';this.onerror=function(){this.style.display='none'}">
+   <div class="photo-caption"><strong data-i18n="advisorName">Mr. Sarode</strong><span data-i18n="advisorRole">Authorised professional financial consultant</span></div>
+  </div>
+ </div>
+</section>
+
+<div class="trust-strip" data-i18n="strip">PERSONAL GUIDANCE • POLICY SUPPORT • HOME SERVICE • LONG-TERM RELATIONSHIPS</div>
+
+<section class="section soft" id="plans">
+ <div class="container">
+  <div class="section-head"><span class="eyebrow" data-i18n="plansEyebrow">Popular plans & goals</span><h2 data-i18n="plansTitle">Financial planning for every family milestone</h2><p data-i18n="plansIntro">Explore the type of protection or savings goal you want to plan for. We can help you understand suitable LIC options, eligibility and policy terms.</p></div>
+  <div class="plan-grid">
+   <article class="plan-card"><div class="plan-icon">🎓</div><h3 data-i18n="childEdu">Child Education Plan</h3><p data-i18n="childEduText">Plan ahead for school, college and higher-education milestones with child-focused insurance and savings options.</p><a href="#contact" data-i18n="enquirePlan">Enquire about this goal →</a><small data-i18n="childProducts">Examples: Jeevan Tarun, New Children's Money Back Plan, Amritbaal.</small></article>
+   <article class="plan-card"><div class="plan-icon">💍</div><h3 data-i18n="childMarriage">Child Marriage Goal</h3><p data-i18n="childMarriageText">Build a long-term financial plan for your child's future milestones and family responsibilities.</p><a href="#contact" data-i18n="enquirePlan">Enquire about this goal →</a><small data-i18n="goalNotProduct">Goal-based planning category; not a separate official LIC product name.</small></article>
+   <article class="plan-card"><div class="plan-icon">🌅</div><h3 data-i18n="retirement">Retirement Plans</h3><p data-i18n="retirementText">Explore pension and annuity choices designed to support retirement income planning.</p><a href="#contact" data-i18n="enquirePlan">Enquire about this goal →</a><small data-i18n="pensionProducts">Examples: New Pension Plus, New Jeevan Shanti, Jeevan Akshay-VII, Smart Pension.</small></article>
+   <article class="plan-card"><div class="plan-icon">💰</div><h3 data-i18n="regularIncome">Regular Income Plan</h3><p data-i18n="regularIncomeText">Understand options that may provide periodic benefits or income, subject to selected plan terms.</p><a href="#contact" data-i18n="enquirePlan">Enquire about this goal →</a><small data-i18n="incomeProducts">Examples may include eligible whole-life or money-back products such as Jeevan Umang.</small></article>
+   <article class="plan-card"><div class="plan-icon">👨‍👧</div><h3 data-i18n="kanyadaan">Kanyadaan Goal Planning</h3><p data-i18n="kanyadaanText">Plan for a daughter's future education, marriage and financial security through suitable protection and savings options.</p><a href="#contact" data-i18n="enquirePlan">Enquire about this goal →</a><small data-i18n="goalNotProduct">Goal-based planning category; not a separate official LIC product name.</small></article>
+   <article class="plan-card"><div class="plan-icon">🛡️</div><h3 data-i18n="term">Term Insurance</h3><p data-i18n="termText">Explore life-cover options to help protect your family's financial needs if life takes an unexpected turn.</p><a href="#contact" data-i18n="enquirePlan">Enquire about this goal →</a><small data-i18n="termProducts">Examples: Digi Term, Yuva Term, New Tech-Term, Saral Jeevan Bima, Bima Kavach.</small></article>
+   <article class="plan-card"><div class="plan-icon">📈</div><h3 data-i18n="siip">LIC SIIP / Market-linked Plans</h3><p data-i18n="siipText">Learn about unit-linked insurance options, fund choices, charges and market-related risks before deciding.</p><a href="#contact" data-i18n="enquirePlan">Enquire about this goal →</a><small data-i18n="marketRisk">Market-linked returns are not guaranteed; investment risk is borne by the policyholder.</small></article>
+   <article class="plan-card"><div class="plan-icon">🏦</div><h3 data-i18n="annuity">Annuity Plans</h3><p data-i18n="annuityText">Compare immediate or deferred annuity options and understand payout choices and conditions.</p><a href="#contact" data-i18n="enquirePlan">Enquire about this goal →</a><small data-i18n="annuityProducts">Examples: Jeevan Akshay-VII, New Jeevan Shanti, Saral Pension, Smart Pension.</small></article>
+  </div>
+  <p class="disclaimer-mini" data-i18n="planNote">Product availability, eligibility, benefits and terms can change. Always review the latest official LIC brochure and policy document before purchase.</p>
+ </div>
+</section>
+
+<section class="section navy" id="why">
+ <div class="container why-grid">
+  <div>
+   <span class="eyebrow" data-i18n="whyEyebrow">Why work with Sarode</span>
+   <h2 data-i18n="whyTitle">Personal service. Clear guidance. Support beyond the policy.</h2>
+   <p style="color:#d0dceb" data-i18n="whyIntro">Insurance decisions deserve time, explanation and ongoing service. Mr. Sarode helps families understand their options and navigate policy-related service needs.</p>
+   <div class="why-list">
+    <div class="why-item"><b>6+ Years</b><span data-i18n="experience">Client service experience</span></div>
+    <div class="why-item"><b>486+</b><span data-i18n="families">LIC families guided</span></div>
+    <div class="why-item"><b>100%*</b><span data-i18n="claimRatio">Claim settlement record</span></div>
+    <div class="why-item"><b data-i18n="homeServiceValue">Home Service</b><span data-i18n="homeService">Convenient support for LIC policy-related service requests</span></div>
+   </div>
+   <p class="metric-note" data-i18n="claimNote">*Historical record stated by the advisor to date; it is not a promise or guarantee of future claim settlement. Claims are subject to insurer assessment and policy terms.</p>
+  </div>
+  <div class="feature-stack">
+   <div class="feature"><div class="feature-icon">🤝</div><div><h3 data-i18n="feature1Title">Personalised consultation</h3><p data-i18n="feature1Text">Understand your family needs, budget and time horizon before exploring suitable options.</p></div></div>
+   <div class="feature"><div class="feature-icon">🏠</div><div><h3 data-i18n="feature2Title">Home service assistance</h3><p data-i18n="feature2Text">Request convenient guidance for policy servicing, documentation and follow-up, subject to availability and LIC processes.</p></div></div>
+   <div class="feature"><div class="feature-icon">📄</div><div><h3 data-i18n="feature3Title">Policy support</h3><p data-i18n="feature3Text">Help understanding policy details, premium due dates, service channels and claim documentation requirements.</p></div></div>
+   <div class="feature"><div class="feature-icon">🔎</div><div><h3 data-i18n="feature4Title">Transparent explanations</h3><p data-i18n="feature4Text">Discuss benefits, exclusions, charges, risks and conditions before you make a decision.</p></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="about">
+ <div class="container about-grid">
+  <div><img class="about-photo" src="asset/advisor.jpg" alt="Mr. Sarode - Wealth With Sarode" loading="lazy" onerror="this.onerror=null;this.src='assets/advisor.jpg';this.onerror=function(){this.style.display='none'}"></div>
+  <div class="about-copy">
+   <span class="eyebrow" data-i18n="aboutEyebrow">About Wealth With Sarode</span>
+   <h2 data-i18n="aboutTitle">Guidance built around your family's goals</h2>
+   <p data-i18n="aboutText">Mr. Sarode is an authorised professional financial consultant who has been serving clients for 6+ years. He supports 486+ LIC families with personal guidance and policy-related service assistance.</p>
+   <p data-i18n="aboutText2">The aim is to make insurance conversations easier to understand—so families can compare options, ask questions and make informed decisions based on their needs.</p>
+   <div class="about-highlights"><span class="highlight-pill" data-i18n="highlight1">486+ LIC families</span><span class="highlight-pill" data-i18n="highlight2">6+ years of service</span><span class="highlight-pill" data-i18n="highlight3">Home service assistance</span></div>
+   <a class="btn btn-dark" href="#contact" data-i18n="talkSarode">Speak with Mr. Sarode →</a>
+  </div>
+ </div>
+</section>
+
+<section class="section soft">
+ <div class="container">
+  <div class="section-head"><span class="eyebrow" data-i18n="processEyebrow">A simple process</span><h2 data-i18n="processTitle">From your goal to an informed decision</h2><p data-i18n="processIntro">A clear, customer-first process with no pressure to choose a policy.</p></div>
+  <div class="steps">
+   <div class="step"><span class="step-no">01</span><h3 data-i18n="step1Title">Share your requirement</h3><p data-i18n="step1Text">Tell us about your family, age group and financial goal.</p></div>
+   <div class="step"><span class="step-no">02</span><h3 data-i18n="step2Title">Understand suitable options</h3><p data-i18n="step2Text">Discuss product features, eligibility, premiums, benefits and conditions.</p></div>
+   <div class="step"><span class="step-no">03</span><h3 data-i18n="step3Title">Decide with clarity</h3><p data-i18n="step3Text">Review official documents and choose only if the option meets your needs.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="section navy" id="contact">
+ <div class="container contact-grid">
+  <div class="contact-copy">
+   <span class="eyebrow" data-i18n="contactEyebrow">Contact & consultation</span>
+   <h2 data-i18n="contactTitle">Let's discuss your family's financial goals</h2>
+   <p data-i18n="contactIntro">Share your details in the enquiry form. Mr. Sarode's team can contact you to understand your requirement.</p>
+   <div class="contact-card"><b data-i18n="officeAddress">Office address</b><span>Ambarnath 92B, Thane, Maharashtra – 421501</span></div>
+   <div class="contact-card"><b data-i18n="emailLabel">Email</b><a href="mailto:dnyansarode370@gmail.com">dnyansarode370@gmail.com</a></div>
+   <div class="contact-card"><b data-i18n="phoneLabel">Call / WhatsApp</b><a href="tel:+918080185241">8080185241</a> · <a href="https://wa.me/918080185241" target="_blank" rel="noopener">WhatsApp</a></div>
+   <p style="font-size:12px;color:#b9c9dc" data-i18n="contactHours">Please contact us to confirm availability before visiting the office.</p>
+  </div>
+
+  <form class="lead-form" id="leadForm">
+   <h3 data-i18n="formTitle">Request a free consultation</h3>
+   <p class="form-intro" data-i18n="formIntro">All fields are required. Your details will be used to respond to your enquiry.</p>
+   <div class="form-grid">
+    <div class="field"><label for="firstName"><span data-i18n="firstName">First Name</span> <span class="required">*</span></label><input id="firstName" name="firstName" type="text" autocomplete="given-name" maxlength="60" required></div>
+    <div class="field"><label for="lastName"><span data-i18n="lastName">Last Name</span> <span class="required">*</span></label><input id="lastName" name="lastName" type="text" autocomplete="family-name" maxlength="60" required></div>
+    <div class="field"><label for="phone"><span data-i18n="mobile">Contact Number</span> <span class="required">*</span></label><input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" pattern="[6-9][0-9]{9}" maxlength="10" placeholder="10-digit mobile number" data-i18n-placeholder="phonePlaceholder" required></div>
+    <div class="field"><label for="email"><span data-i18n="email">Email Address</span> <span class="required">*</span></label><input id="email" name="email" type="email" autocomplete="email" maxlength="120" required></div>
+    <div class="field full"><label for="ageGroup"><span data-i18n="ageGroup">Age Group</span> <span class="required">*</span></label><select id="ageGroup" name="ageGroup" required><option value="" data-i18n="selectAge">Select your age group</option><option value="18-25">18–25</option><option value="26-35">26–35</option><option value="36-45">36–45</option><option value="46-55">46–55</option><option value="56-65">56–65</option><option value="Above 65" data-i18n="above65">Above 65</option></select></div>
+    <div class="field full"><label for="goal"><span data-i18n="goal">Interested In</span> <span class="required">*</span></label><select id="goal" name="goal" required><option value="" data-i18n="selectGoal">Select a financial goal</option><option value="Child Education">Child Education</option><option value="Child Marriage Goal">Child Marriage Goal</option><option value="Retirement">Retirement</option><option value="Regular Income">Regular Income</option><option value="Kanyadaan Goal">Kanyadaan Goal</option><option value="Term Insurance">Term Insurance</option><option value="LIC SIIP / Market-linked">LIC SIIP / Market-linked</option><option value="Annuity">Annuity</option><option value="Other">Other</option></select></div>
+    <div class="field full"><label style="display:flex;gap:9px;align-items:flex-start;font-weight:600"><input type="checkbox" id="consent" name="consent" required style="width:auto;margin-top:4px"><span data-i18n="consent">I agree that Wealth With Sarode may contact me regarding this enquiry. *</span></label></div>
+   </div>
+   <button class="btn btn-gold form-submit" type="submit" id="submitBtn" data-i18n="submit">Submit Enquiry →</button>
+   <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+   <p class="privacy-note" data-i18n="privacy">Please do not submit policy numbers, identity documents, bank details or other sensitive information in this form.</p>
+  </form>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="container">
+  <div class="footer-inner"><div><div class="footer-brand">WEALTH WITH SARODE</div><p data-i18n="footerLine">Personalised guidance for your family's financial future.</p></div><div><a href="tel:+918080185241">8080185241</a> · <a href="mailto:dnyansarode370@gmail.com">dnyansarode370@gmail.com</a></div></div>
+  <p class="footer-disclaimer" data-i18n="disclaimer">Wealth With Sarode is an independent financial consultancy presence and is not the official website of LIC. LIC is a separate insurer. Product names are used for information only. This website does not guarantee policy issuance, returns, bonuses or claim settlement. Benefits, exclusions, eligibility, charges and claim decisions are governed by the insurer's current policy documents and applicable regulations. Market-linked products carry investment risk.</p>
+  <div class="footer-bottom">© <span id="year"></span> Wealth With Sarode. <span data-i18n="rights">All rights reserved.</span></div>
+ </div>
+</footer>
+
+<div class="float-actions"><a class="float-call" href="tel:+918080185241" aria-label="Call">☎</a><a class="float-wa" href="https://wa.me/918080185241" target="_blank" rel="noopener" aria-label="WhatsApp">✆</a></div>
+
+<script>
+const SCRIPT_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+
+const dict = {
+en:{
+menu:"Menu",home:"Home",popularPlans:"Popular Plans",why:"Why LIC with Sarode",about:"About Us",contact:"Contact",follow:"Follow us",
+heroKicker:"Your trusted LIC guidance partner",heroTitle:"Protect today.<br><em>Plan for tomorrow.</em>",heroText:"Personalised guidance to help you explore life insurance, child education, retirement, regular income and long-term financial goals.",bookConsult:"Book a Consultation →",chatWhatsApp:"Chat on WhatsApp",families:"LIC families guided",experience:"Client service experience",claimRatio:"Claim settlement record",claimNote:"*Historical record stated by the advisor to date; it is not a promise or guarantee of future claim settlement. Claims are subject to insurer assessment and policy terms.",advisorName:"Mr. Sarode",advisorRole:"Authorised professional financial consultant",strip:"PERSONAL GUIDANCE • POLICY SUPPORT • HOME SERVICE • LONG-TERM RELATIONSHIPS",
+plansEyebrow:"Popular plans & goals",plansTitle:"Financial planning for every family milestone",plansIntro:"Explore the type of protection or savings goal you want to plan for. We can help you understand suitable LIC options, eligibility and policy terms.",childEdu:"Child Education Plan",childEduText:"Plan ahead for school, college and higher-education milestones with child-focused insurance and savings options.",enquirePlan:"Enquire about this goal →",childProducts:"Examples: Jeevan Tarun, New Children's Money Back Plan, Amritbaal.",childMarriage:"Child Marriage Goal",childMarriageText:"Build a long-term financial plan for your child's future milestones and family responsibilities.",goalNotProduct:"Goal-based planning category; not a separate official LIC product name.",retirement:"Retirement Plans",retirementText:"Explore pension and annuity choices designed to support retirement income planning.",pensionProducts:"Examples: New Pension Plus, New Jeevan Shanti, Jeevan Akshay-VII, Smart Pension.",regularIncome:"Regular Income Plan",regularIncomeText:"Understand options that may provide periodic benefits or income, subject to selected plan terms.",incomeProducts:"Examples may include eligible whole-life or money-back products such as Jeevan Umang.",kanyadaan:"Kanyadaan Goal Planning",kanyadaanText:"Plan for a daughter's future education, marriage and financial security through suitable protection and savings options.",term:"Term Insurance",termText:"Explore life-cover options to help protect your family's financial needs if life takes an unexpected turn.",termProducts:"Examples: Digi Term, Yuva Term, New Tech-Term, Saral Jeevan Bima, Bima Kavach.",siip:"LIC SIIP / Market-linked Plans",siipText:"Learn about unit-linked insurance options, fund choices, charges and market-related risks before deciding.",marketRisk:"Market-linked returns are not guaranteed; investment risk is borne by the policyholder.",annuity:"Annuity Plans",annuityText:"Compare immediate or deferred annuity options and understand payout choices and conditions.",annuityProducts:"Examples: Jeevan Akshay-VII, New Jeevan Shanti, Saral Pension, Smart Pension.",planNote:"Product availability, eligibility, benefits and terms can change. Always review the latest official LIC brochure and policy document before purchase.",
+whyEyebrow:"Why work with Sarode",whyTitle:"Personal service. Clear guidance. Support beyond the policy.",whyIntro:"Insurance decisions deserve time, explanation and ongoing service. Mr. Sarode helps families understand their options and navigate policy-related service needs.",homeServiceValue:"Home Service",homeService:"Convenient support for LIC policy-related service requests",feature1Title:"Personalised consultation",feature1Text:"Understand your family needs, budget and time horizon before exploring suitable options.",feature2Title:"Home service assistance",feature2Text:"Request convenient guidance for policy servicing, documentation and follow-up, subject to availability and LIC processes.",feature3Title:"Policy support",feature3Text:"Help understanding policy details, premium due dates, service channels and claim documentation requirements.",feature4Title:"Transparent explanations",feature4Text:"Discuss benefits, exclusions, charges, risks and conditions before you make a decision.",
+aboutEyebrow:"About Wealth With Sarode",aboutTitle:"Guidance built around your family's goals",aboutText:"Mr. Sarode is an authorised professional financial consultant who has been serving clients for 6+ years. He supports 486+ LIC families with personal guidance and policy-related service assistance.",aboutText2:"The aim is to make insurance conversations easier to understand—so families can compare options, ask questions and make informed decisions based on their needs.",highlight1:"486+ LIC families",highlight2:"6+ years of service",highlight3:"Home service assistance",talkSarode:"Speak with Mr. Sarode →",
+processEyebrow:"A simple process",processTitle:"From your goal to an informed decision",processIntro:"A clear, customer-first process with no pressure to choose a policy.",step1Title:"Share your requirement",step1Text:"Tell us about your family, age group and financial goal.",step2Title:"Understand suitable options",step2Text:"Discuss product features, eligibility, premiums, benefits and conditions.",step3Title:"Decide with clarity",step3Text:"Review official documents and choose only if the option meets your needs.",
+contactEyebrow:"Contact & consultation",contactTitle:"Let's discuss your family's financial goals",contactIntro:"Share your details in the enquiry form. Mr. Sarode's team can contact you to understand your requirement.",officeAddress:"Office address",emailLabel:"Email",phoneLabel:"Call / WhatsApp",contactHours:"Please contact us to confirm availability before visiting the office.",formTitle:"Request a free consultation",formIntro:"All fields are required. Your details will be used to respond to your enquiry.",firstName:"First Name",lastName:"Last Name",mobile:"Contact Number",email:"Email Address",ageGroup:"Age Group",selectAge:"Select your age group",above65:"Above 65",goal:"Interested In",selectGoal:"Select a financial goal",consent:"I agree that Wealth With Sarode may contact me regarding this enquiry. *",submit:"Submit Enquiry →",phonePlaceholder:"10-digit mobile number",privacy:"Please do not submit policy numbers, identity documents, bank details or other sensitive information in this form.",footerLine:"Personalised guidance for your family's financial future.",disclaimer:"Wealth With Sarode is an independent financial consultancy presence and is not the official website of LIC. LIC is a separate insurer. Product names are used for information only. This website does not guarantee policy issuance, returns, bonuses or claim settlement. Benefits, exclusions, eligibility, charges and claim decisions are governed by the insurer's current policy documents and applicable regulations. Market-linked products carry investment risk.",rights:"All rights reserved.",sending:"Submitting your enquiry…",success:"Thank you. Your enquiry has been submitted successfully.",failed:"We could not submit the form right now. Please call or WhatsApp 8080185241.",backendMissing:"The enquiry form is not connected yet. Please call or WhatsApp 8080185241."
+},
+hi:{
+menu:"मेन्यू",home:"होम",popularPlans:"लोकप्रिय योजनाएँ",why:"Sarode के साथ LIC क्यों",about:"हमारे बारे में",contact:"संपर्क",follow:"हमें फ़ॉलो करें",
+heroKicker:"आपका विश्वसनीय LIC मार्गदर्शन साथी",heroTitle:"आज सुरक्षा चुनें।<br><em>कल की योजना बनाएँ।</em>",heroText:"जीवन बीमा, बच्चों की शिक्षा, रिटायरमेंट, नियमित आय और दीर्घकालीन वित्तीय लक्ष्यों के लिए व्यक्तिगत मार्गदर्शन।",bookConsult:"परामर्श बुक करें →",chatWhatsApp:"WhatsApp पर बात करें",families:"LIC परिवारों को मार्गदर्शन",experience:"ग्राहक सेवा का अनुभव",claimRatio:"क्लेम सेटलमेंट रिकॉर्ड",claimNote:"*आज तक का ऐतिहासिक रिकॉर्ड सलाहकार द्वारा बताया गया है; यह भविष्य में क्लेम सेटलमेंट का वादा या गारंटी नहीं है। क्लेम बीमाकर्ता के आकलन और पॉलिसी शर्तों के अधीन हैं।",advisorName:"श्री सरोडे",advisorRole:"अधिकृत पेशेवर वित्तीय सलाहकार",strip:"व्यक्तिगत मार्गदर्शन • पॉलिसी सहायता • होम सर्विस • दीर्घकालीन संबंध",
+plansEyebrow:"लोकप्रिय योजनाएँ और लक्ष्य",plansTitle:"परिवार के हर महत्वपूर्ण पड़ाव के लिए वित्तीय योजना",plansIntro:"अपने सुरक्षा या बचत लक्ष्य के अनुसार विकल्प समझें। उपयुक्त LIC विकल्पों, पात्रता और पॉलिसी शर्तों को समझने में हम मदद कर सकते हैं।",childEdu:"बच्चों की शिक्षा योजना",childEduText:"स्कूल, कॉलेज और उच्च शिक्षा के भविष्य के खर्चों के लिए पहले से योजना बनाएँ।",enquirePlan:"इस लक्ष्य के लिए पूछताछ करें →",childProducts:"उदाहरण: जीवन तरुण, न्यू चिल्ड्रन्स मनी बैक प्लान, अमृतबाल।",childMarriage:"बच्चों की शादी का लक्ष्य",childMarriageText:"बच्चे के भविष्य के महत्वपूर्ण पड़ावों और पारिवारिक जिम्मेदारियों के लिए दीर्घकालीन योजना बनाएँ।",goalNotProduct:"यह लक्ष्य-आधारित योजना श्रेणी है, LIC के किसी अलग आधिकारिक उत्पाद का नाम नहीं।",retirement:"रिटायरमेंट योजनाएँ",retirementText:"रिटायरमेंट आय की योजना के लिए पेंशन और एन्युटी विकल्प समझें।",pensionProducts:"उदाहरण: न्यू पेंशन प्लस, न्यू जीवन शांति, जीवन अक्षय-VII, स्मार्ट पेंशन।",regularIncome:"नियमित आय योजना",regularIncomeText:"चुनी गई योजना की शर्तों के अनुसार नियमित लाभ या आय देने वाले विकल्प समझें।",incomeProducts:"उदाहरण: जीवन उमंग जैसे पात्र होल-लाइफ या मनी-बैक उत्पाद।",kanyadaan:"कन्यादान लक्ष्य योजना",kanyadaanText:"बेटी की शिक्षा, शादी और वित्तीय सुरक्षा के लिए उपयुक्त सुरक्षा और बचत विकल्पों के साथ योजना बनाएँ।",term:"टर्म इंश्योरेंस",termText:"अप्रत्याशित परिस्थिति में परिवार की वित्तीय जरूरतों की सुरक्षा के लिए जीवन बीमा विकल्प समझें।",termProducts:"उदाहरण: डिजी टर्म, युवा टर्म, न्यू टेक-टर्म, सरल जीवन बीमा, बीमा कवच।",siip:"LIC SIIP / मार्केट-लिंक्ड योजनाएँ",siipText:"निर्णय लेने से पहले यूनिट-लिंक्ड बीमा विकल्प, फंड, शुल्क और बाजार जोखिम समझें।",marketRisk:"मार्केट-लिंक्ड रिटर्न की गारंटी नहीं होती; निवेश जोखिम पॉलिसीधारक का होता है।",annuity:"एन्युटी योजनाएँ",annuityText:"तत्काल या स्थगित एन्युटी विकल्पों और भुगतान की शर्तों की तुलना करें।",annuityProducts:"उदाहरण: जीवन अक्षय-VII, न्यू जीवन शांति, सरल पेंशन, स्मार्ट पेंशन।",planNote:"उत्पाद की उपलब्धता, पात्रता, लाभ और शर्तें बदल सकती हैं। खरीदने से पहले LIC की नवीनतम आधिकारिक ब्रोशर और पॉलिसी दस्तावेज़ देखें।",
+whyEyebrow:"Sarode के साथ क्यों",whyTitle:"व्यक्तिगत सेवा। स्पष्ट मार्गदर्शन। पॉलिसी के बाद भी सहायता।",whyIntro:"बीमा के निर्णय के लिए समय, स्पष्ट जानकारी और निरंतर सेवा जरूरी है। श्री सरोडे परिवारों को विकल्प समझने और पॉलिसी-संबंधी सेवा जरूरतों में सहायता करते हैं।",homeServiceValue:"होम सर्विस",homeService:"LIC पॉलिसी से जुड़ी सेवा जरूरतों के लिए सुविधाजनक सहायता",feature1Title:"व्यक्तिगत परामर्श",feature1Text:"उपयुक्त विकल्प देखने से पहले परिवार की जरूरत, बजट और समय-सीमा समझें।",feature2Title:"होम सर्विस सहायता",feature2Text:"उपलब्धता और LIC प्रक्रिया के अधीन पॉलिसी सेवा, दस्तावेज़ और फॉलो-अप में मार्गदर्शन प्राप्त करें।",feature3Title:"पॉलिसी सहायता",feature3Text:"पॉलिसी विवरण, प्रीमियम तारीख, सेवा माध्यम और क्लेम दस्तावेज़ की जानकारी में मदद।",feature4Title:"पारदर्शी जानकारी",feature4Text:"निर्णय से पहले लाभ, अपवाद, शुल्क, जोखिम और शर्तों पर चर्चा करें।",
+aboutEyebrow:"Wealth With Sarode के बारे में",aboutTitle:"आपके परिवार के लक्ष्यों के अनुसार मार्गदर्शन",aboutText:"श्री सरोडे एक अधिकृत पेशेवर वित्तीय सलाहकार हैं और 6+ वर्षों से ग्राहकों को सेवा दे रहे हैं। वे 486+ LIC परिवारों को व्यक्तिगत मार्गदर्शन और पॉलिसी-संबंधी सेवा सहायता देते हैं।",aboutText2:"उद्देश्य बीमा को समझना आसान बनाना है, ताकि परिवार विकल्पों की तुलना कर सकें, सवाल पूछ सकें और अपनी जरूरतों के अनुसार सोच-समझकर निर्णय ले सकें।",highlight1:"486+ LIC परिवार",highlight2:"6+ वर्षों की सेवा",highlight3:"होम सर्विस सहायता",talkSarode:"श्री सरोडे से बात करें →",
+processEyebrow:"आसान प्रक्रिया",processTitle:"आपके लक्ष्य से सही जानकारी वाले निर्णय तक",processIntro:"ग्राहक-प्रथम प्रक्रिया—किसी पॉलिसी को चुनने का दबाव नहीं।",step1Title:"अपनी जरूरत बताएँ",step1Text:"अपने परिवार, आयु वर्ग और वित्तीय लक्ष्य के बारे में बताएँ।",step2Title:"उपयुक्त विकल्प समझें",step2Text:"उत्पाद की विशेषताएँ, पात्रता, प्रीमियम, लाभ और शर्तों पर चर्चा करें।",step3Title:"स्पष्टता के साथ निर्णय लें",step3Text:"आधिकारिक दस्तावेज़ देखें और जरूरत पूरी होने पर ही विकल्प चुनें।",
+contactEyebrow:"संपर्क और परामर्श",contactTitle:"आइए, आपके परिवार के वित्तीय लक्ष्यों पर चर्चा करें",contactIntro:"पूछताछ फॉर्म में अपनी जानकारी दें। आपकी जरूरत समझने के लिए श्री सरोडे की टीम आपसे संपर्क कर सकती है।",officeAddress:"कार्यालय का पता",emailLabel:"ईमेल",phoneLabel:"कॉल / WhatsApp",contactHours:"कार्यालय आने से पहले उपलब्धता की पुष्टि के लिए संपर्क करें।",formTitle:"मुफ़्त परामर्श का अनुरोध",formIntro:"सभी फ़ील्ड भरना अनिवार्य है। आपकी जानकारी का उपयोग पूछताछ का जवाब देने के लिए किया जाएगा।",firstName:"पहला नाम",lastName:"अंतिम नाम",mobile:"संपर्क नंबर",email:"ईमेल पता",ageGroup:"आयु वर्ग",selectAge:"अपना आयु वर्ग चुनें",above65:"65 वर्ष से अधिक",goal:"किसमें रुचि है",selectGoal:"वित्तीय लक्ष्य चुनें",consent:"मैं सहमत हूँ कि Wealth With Sarode इस पूछताछ के संबंध में मुझसे संपर्क कर सकता है। *",submit:"पूछताछ भेजें →",phonePlaceholder:"10 अंकों का मोबाइल नंबर",privacy:"इस फॉर्म में पॉलिसी नंबर, पहचान दस्तावेज़, बैंक विवरण या अन्य संवेदनशील जानकारी न भेजें।",footerLine:"आपके परिवार के वित्तीय भविष्य के लिए व्यक्तिगत मार्गदर्शन।",disclaimer:"Wealth With Sarode एक स्वतंत्र वित्तीय परामर्श सेवा है और LIC की आधिकारिक वेबसाइट नहीं है। LIC एक अलग बीमाकर्ता है। उत्पादों के नाम केवल जानकारी के लिए दिए गए हैं। यह वेबसाइट पॉलिसी जारी होने, रिटर्न, बोनस या क्लेम सेटलमेंट की गारंटी नहीं देती। लाभ, अपवाद, पात्रता, शुल्क और क्लेम निर्णय बीमाकर्ता के वर्तमान पॉलिसी दस्तावेज़ों और लागू नियमों के अधीन हैं। मार्केट-लिंक्ड उत्पादों में निवेश जोखिम होता है।",rights:"सर्वाधिकार सुरक्षित।",sending:"आपकी पूछताछ भेजी जा रही है…",success:"धन्यवाद। आपकी पूछताछ सफलतापूर्वक भेज दी गई है।",failed:"अभी फॉर्म भेजा नहीं जा सका। कृपया 8080185241 पर कॉल या WhatsApp करें।",backendMissing:"फॉर्म अभी backend से जुड़ा नहीं है। कृपया 8080185241 पर कॉल या WhatsApp करें."
+},
+mr:{
+menu:"मेन्यू",home:"मुख्यपृष्ठ",popularPlans:"लोकप्रिय योजना",why:"Sarode सोबत LIC का?",about:"आमच्याबद्दल",contact:"संपर्क",follow:"आम्हाला फॉलो करा",
+heroKicker:"तुमचा विश्वासार्ह LIC मार्गदर्शन भागीदार",heroTitle:"आज संरक्षण करा.<br><em>उद्याचे नियोजन करा.</em>",heroText:"जीवन विमा, मुलांचे शिक्षण, निवृत्ती, नियमित उत्पन्न आणि दीर्घकालीन आर्थिक उद्दिष्टांसाठी वैयक्तिक मार्गदर्शन.",bookConsult:"सल्लामसलत ठरवा →",chatWhatsApp:"WhatsApp वर बोला",families:"LIC कुटुंबांना मार्गदर्शन",experience:"ग्राहक सेवा अनुभव",claimRatio:"क्लेम सेटलमेंट नोंद",claimNote:"*आजपर्यंतची ऐतिहासिक नोंद सल्लागाराने सांगितलेली आहे; भविष्यातील क्लेम सेटलमेंटचे हे आश्वासन किंवा हमी नाही. क्लेम विमा कंपनीच्या तपासणी व पॉलिसीच्या अटींवर अवलंबून असतात.",advisorName:"श्री. सरोडे",advisorRole:"अधिकृत व्यावसायिक आर्थिक सल्लागार",strip:"वैयक्तिक मार्गदर्शन • पॉलिसी सहाय्य • होम सर्व्हिस • दीर्घकालीन संबंध",
+plansEyebrow:"लोकप्रिय योजना आणि उद्दिष्टे",plansTitle:"कुटुंबाच्या प्रत्येक महत्त्वाच्या टप्प्यासाठी आर्थिक नियोजन",plansIntro:"तुमच्या संरक्षण किंवा बचतीच्या उद्दिष्टानुसार पर्याय समजून घ्या. योग्य LIC पर्याय, पात्रता आणि पॉलिसीच्या अटी समजून घेण्यासाठी आम्ही मदत करू शकतो.",childEdu:"मुलांच्या शिक्षणाची योजना",childEduText:"शाळा, महाविद्यालय आणि उच्च शिक्षणाच्या भविष्यातील खर्चासाठी आधीच नियोजन करा.",enquirePlan:"या उद्दिष्टाबद्दल चौकशी करा →",childProducts:"उदाहरणे: जीवन तरुण, न्यू चिल्ड्रन्स मनी बॅक प्लॅन, अमृतबाल.",childMarriage:"मुलांच्या विवाहाचे उद्दिष्ट",childMarriageText:"मुलांच्या भविष्यातील महत्त्वाच्या टप्प्यांसाठी आणि कौटुंबिक जबाबदाऱ्यांसाठी दीर्घकालीन नियोजन करा.",goalNotProduct:"ही उद्दिष्ट-आधारित नियोजन श्रेणी आहे; LIC च्या स्वतंत्र अधिकृत उत्पादनाचे नाव नाही.",retirement:"निवृत्ती योजना",retirementText:"निवृत्तीच्या उत्पन्नासाठी पेन्शन आणि अॅन्युइटी पर्याय समजून घ्या.",pensionProducts:"उदाहरणे: न्यू पेन्शन प्लस, न्यू जीवन शांती, जीवन अक्षय-VII, स्मार्ट पेन्शन.",regularIncome:"नियमित उत्पन्न योजना",regularIncomeText:"निवडलेल्या योजनेच्या अटींनुसार ठराविक कालावधीने लाभ किंवा उत्पन्न देणारे पर्याय समजून घ्या.",incomeProducts:"उदाहरणार्थ, पात्र होल-लाईफ किंवा मनी-बॅक उत्पादनांमध्ये जीवन उमंगचा समावेश असू शकतो.",kanyadaan:"कन्यादान उद्दिष्ट नियोजन",kanyadaanText:"मुलीचे शिक्षण, विवाह आणि आर्थिक सुरक्षिततेसाठी योग्य संरक्षण व बचत पर्यायांद्वारे नियोजन करा.",term:"टर्म इन्शुरन्स",termText:"अनपेक्षित परिस्थितीत कुटुंबाच्या आर्थिक गरजांचे संरक्षण करण्यासाठी जीवन विमा पर्याय समजून घ्या.",termProducts:"उदाहरणे: डिजी टर्म, युवा टर्म, न्यू टेक-टर्म, सरल जीवन बीमा, बीमा कवच.",siip:"LIC SIIP / बाजाराशी संलग्न योजना",siipText:"निर्णय घेण्यापूर्वी युनिट-लिंक्ड विमा पर्याय, फंड, शुल्क आणि बाजारातील जोखीम समजून घ्या.",marketRisk:"बाजाराशी संलग्न परतावा हमीशीर नसतो; गुंतवणुकीची जोखीम पॉलिसीधारकाची असते.",annuity:"अॅन्युइटी योजना",annuityText:"तात्काळ किंवा पुढे सुरू होणाऱ्या अॅन्युइटी पर्यायांची आणि पेमेंटच्या अटींची तुलना करा.",annuityProducts:"उदाहरणे: जीवन अक्षय-VII, न्यू जीवन शांती, सरल पेन्शन, स्मार्ट पेन्शन.",planNote:"उत्पादनांची उपलब्धता, पात्रता, लाभ आणि अटी बदलू शकतात. खरेदीपूर्वी LIC चे नवीनतम अधिकृत माहितीपत्रक आणि पॉलिसी दस्तऐवज तपासा.",
+whyEyebrow:"Sarode सोबत का काम करावे",whyTitle:"वैयक्तिक सेवा. स्पष्ट मार्गदर्शन. पॉलिसीनंतरही सहाय्य.",whyIntro:"विमा निर्णयांसाठी वेळ, स्पष्टीकरण आणि सातत्यपूर्ण सेवा महत्त्वाची आहे. श्री. सरोडे कुटुंबांना पर्याय समजून घेण्यासाठी आणि पॉलिसी-संबंधित सेवांसाठी मदत करतात.",homeServiceValue:"होम सर्व्हिस",homeService:"LIC पॉलिसीशी संबंधित सेवा विनंत्यांसाठी सोयीस्कर सहाय्य",feature1Title:"वैयक्तिक सल्लामसलत",feature1Text:"योग्य पर्याय पाहण्यापूर्वी कुटुंबाच्या गरजा, बजेट आणि कालावधी समजून घ्या.",feature2Title:"होम सर्व्हिस सहाय्य",feature2Text:"उपलब्धता आणि LIC प्रक्रियेच्या अधीन राहून पॉलिसी सेवा, कागदपत्रे आणि पाठपुराव्यासाठी मार्गदर्शन मागवा.",feature3Title:"पॉलिसी सहाय्य",feature3Text:"पॉलिसी तपशील, प्रीमियम देय तारीख, सेवा माध्यमे आणि क्लेम कागदपत्रांची माहिती मिळवा.",feature4Title:"पारदर्शक माहिती",feature4Text:"निर्णय घेण्यापूर्वी लाभ, अपवाद, शुल्क, जोखीम आणि अटी समजून घ्या.",
+aboutEyebrow:"Wealth With Sarode बद्दल",aboutTitle:"तुमच्या कुटुंबाच्या उद्दिष्टांनुसार मार्गदर्शन",aboutText:"श्री. सरोडे हे अधिकृत व्यावसायिक आर्थिक सल्लागार असून 6+ वर्षांपासून ग्राहकांना सेवा देत आहेत. ते 486+ LIC कुटुंबांना वैयक्तिक मार्गदर्शन आणि पॉलिसी-संबंधित सेवा सहाय्य देतात.",aboutText2:"विम्याविषयीची माहिती समजणे सोपे करणे हा उद्देश आहे, जेणेकरून कुटुंबे पर्यायांची तुलना करू शकतील, प्रश्न विचारू शकतील आणि गरजेनुसार माहितीपूर्ण निर्णय घेऊ शकतील.",highlight1:"486+ LIC कुटुंबे",highlight2:"6+ वर्षांची सेवा",highlight3:"होम सर्व्हिस सहाय्य",talkSarode:"श्री. सरोडे यांच्याशी बोला →",
+processEyebrow:"सोपी प्रक्रिया",processTitle:"तुमच्या उद्दिष्टापासून माहितीपूर्ण निर्णयापर्यंत",processIntro:"ग्राहक प्रथम—पॉलिसी निवडण्याचा कोणताही दबाव नाही.",step1Title:"तुमची गरज सांगा",step1Text:"तुमचे कुटुंब, वयोगट आणि आर्थिक उद्दिष्ट सांगा.",step2Title:"योग्य पर्याय समजून घ्या",step2Text:"उत्पादनाची वैशिष्ट्ये, पात्रता, प्रीमियम, लाभ आणि अटी यांची चर्चा करा.",step3Title:"स्पष्टतेने निर्णय घ्या",step3Text:"अधिकृत दस्तऐवज तपासा आणि गरज पूर्ण होत असल्यासच पर्याय निवडा.",
+contactEyebrow:"संपर्क आणि सल्लामसलत",contactTitle:"तुमच्या कुटुंबाच्या आर्थिक उद्दिष्टांवर चर्चा करूया",contactIntro:"चौकशी फॉर्ममध्ये तुमची माहिती द्या. तुमची गरज समजून घेण्यासाठी श्री. सरोडे यांची टीम तुमच्याशी संपर्क साधू शकते.",officeAddress:"कार्यालयाचा पत्ता",emailLabel:"ईमेल",phoneLabel:"कॉल / WhatsApp",contactHours:"कार्यालयात येण्यापूर्वी उपलब्धतेची खात्री करण्यासाठी संपर्क साधा.",formTitle:"मोफत सल्लामसलतीची विनंती",formIntro:"सर्व माहिती भरणे आवश्यक आहे. तुमच्या चौकशीला उत्तर देण्यासाठी ही माहिती वापरली जाईल.",firstName:"पहिले नाव",lastName:"आडनाव",mobile:"संपर्क क्रमांक",email:"ईमेल पत्ता",ageGroup:"वयोगट",selectAge:"तुमचा वयोगट निवडा",above65:"65 वर्षांपेक्षा जास्त",goal:"कशात रस आहे",selectGoal:"आर्थिक उद्दिष्ट निवडा",consent:"या चौकशीसंदर्भात Wealth With Sarode माझ्याशी संपर्क साधू शकते यास मी संमती देतो/देते. *",submit:"चौकशी पाठवा →",phonePlaceholder:"10 अंकी मोबाईल क्रमांक",privacy:"या फॉर्ममध्ये पॉलिसी क्रमांक, ओळखपत्रे, बँक तपशील किंवा इतर संवेदनशील माहिती पाठवू नका.",footerLine:"तुमच्या कुटुंबाच्या आर्थिक भविष्यासाठी वैयक्तिक मार्गदर्शन.",disclaimer:"Wealth With Sarode ही स्वतंत्र आर्थिक सल्ला सेवा आहे आणि LIC ची अधिकृत वेबसाइट नाही. LIC ही स्वतंत्र विमा कंपनी आहे. उत्पादनांची नावे केवळ माहितीसाठी वापरली आहेत. ही वेबसाइट पॉलिसी जारी होणे, परतावा, बोनस किंवा क्लेम सेटलमेंटची हमी देत नाही. लाभ, अपवाद, पात्रता, शुल्क आणि क्लेम निर्णय विमा कंपनीच्या सध्याच्या पॉलिसी दस्तऐवज व लागू नियमांनुसार असतात. बाजाराशी संलग्न उत्पादनांमध्ये गुंतवणुकीची जोखीम असते.",rights:"सर्व हक्क राखीव.",sending:"तुमची चौकशी पाठवली जात आहे…",success:"धन्यवाद. तुमची चौकशी यशस्वीरित्या पाठवली गेली आहे.",failed:"सध्या फॉर्म पाठवता आला नाही. कृपया 8080185241 वर कॉल किंवा WhatsApp करा.",backendMissing:"चौकशी फॉर्म अद्याप backend शी जोडलेला नाही. कृपया 8080185241 वर कॉल किंवा WhatsApp करा."
+}
+};
+
+const langSelect=document.getElementById("languageSelect");
+function setLanguage(lang){
+ const d=dict[lang]||dict.en;
+ document.documentElement.lang=lang;
+ document.querySelectorAll("[data-i18n]").forEach(el=>{
+  const k=el.dataset.i18n;if(d[k]!==undefined)el.innerHTML=d[k];
+ });
+ document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>{
+  const k=el.dataset.i18nPlaceholder;if(d[k]!==undefined)el.placeholder=d[k];
+ });
+ try{localStorage.setItem("wws-site-language",lang)}catch(e){}
+}
+let initial="en";try{initial=localStorage.getItem("wws-site-language")||"en"}catch(e){}
+if(!dict[initial])initial="en";
+langSelect.value=initial;setLanguage(initial);
+langSelect.addEventListener("change",e=>setLanguage(e.target.value));
+document.getElementById("year").textContent=new Date().getFullYear();
+
+const menuToggle=document.getElementById("menuToggle"),navArea=document.getElementById("navArea");
+menuToggle.addEventListener("click",()=>{
+ const open=navArea.classList.toggle("open");menuToggle.setAttribute("aria-expanded",String(open));
+});
+navArea.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{
+ navArea.classList.remove("open");menuToggle.setAttribute("aria-expanded","false");
+}));
+
+const form=document.getElementById("leadForm"),status=document.getElementById("formStatus"),submitBtn=document.getElementById("submitBtn");
+form.addEventListener("submit",async e=>{
+ e.preventDefault();
+ if(!form.reportValidity())return;
+ if(!SCRIPT_URL || SCRIPT_URL.includes("PASTE_YOUR")){
+  status.textContent=dict[langSelect.value].backendMissing;status.style.color="#a65b00";return;
+ }
+ const payload=Object.fromEntries(new FormData(form).entries());
+ payload.language=langSelect.value;
+ payload.source="Wealth With Sarode website";
+ payload.submittedAt=new Date().toISOString();
+ payload.consent=document.getElementById("consent").checked?"Yes":"No";
+ submitBtn.disabled=true;status.textContent=dict[langSelect.value].sending;status.style.color="#4e6178";
+ try{
+  await fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/x-www-form-urlencoded;charset=UTF-8"},body:new URLSearchParams(payload).toString()});
+  status.textContent=dict[langSelect.value].success;status.style.color="#168a52";form.reset();
+ }catch(err){
+  status.textContent=dict[langSelect.value].failed;status.style.color="#b42318";
+ }finally{submitBtn.disabled=false}
+});
+</script>
+</body>
+</html>
